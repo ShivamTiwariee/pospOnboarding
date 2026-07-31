@@ -1,0 +1,97 @@
+/* Inspinia-style Admin Sidebar and Layout Theme */
+
+.admin-sidebar {
+  width: 240px;
+  background-color: #2f4050; /* Dark slate blue matching screenshot */
+  color: #a7b1c2; /* Light grey text matching screenshot */
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.admin-sidebar .nav-link {
+  color: #a7b1c2;
+  padding: 10px 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+  color: #ffffff;
+  background-color: #293846; /* Darker hover background matching screenshot */
+  text-decoration: none;
+}
+
+.admin-sidebar .nav-link.active {
+  color: #ffffff;
+  background-color: #293846;
+  border-left-color: #19aa8d; /* Teal/green left border */
+}
+
+/* Sidebar Logo Area */
+.admin-sidebar-logo {
+  border-bottom: 1px solid #293846;
+  padding: 15px;
+  background-color: #2f4050;
+}
+
+/* Submenu layout styles */
+.admin-submenu {
+  background-color: #293846;
+  padding: 5px 0;
+}
+
+.admin-submenu .nav-link {
+  padding: 8px 15px 8px 45px !important;
+  font-size: 13px !important;
+  color: #a7b1c2 !important;
+  border-left: none !important;
+}
+
+.admin-submenu .nav-link:hover,
+.admin-submenu .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Light disabled items in the submenu */
+.admin-submenu .nav-link.text-muted {
+  color: rgba(167, 177, 194, 0.4) !important;
+  cursor: not-allowed;
+}
+
+/* Admin Dashboard CSS Rules */
+.admin-dashboard-wrapper {
+  background-color: #f3f3f4;
+  min-height: 100vh;
+  margin: -24px;
+  padding: 24px;
+}
+
+/* Custom cards styling */
+.admin-dashboard-wrapper .card {
+  border-radius: 4px !important;
+  border: 1px solid #e7eaec !important;
+  box-shadow: none !important;
+}
+
+/* Recharts customize tooltip styling */
+.recharts-default-tooltip {
+  border: 1px solid #e7eaec !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
+}
+
+/* Audit details tables red header custom style */
+.admin-red-header {
+  background-color: #e53935 !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  padding: 10px;
+  text-align: center;
+}

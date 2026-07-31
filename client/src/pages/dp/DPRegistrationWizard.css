@@ -1,0 +1,60 @@
+/* Scoped styles for DP Registration Wizard */
+.dp-wizard-card {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 25px rgba(15, 23, 42, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff;
+}
+
+.dp-wizard-tab-btn {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  padding: 1.1rem 1.5rem !important;
+  transition: all 0.2s ease-in-out;
+  border: none !important;
+}
+
+.dp-wizard-tab-btn.active {
+  background: #198754 !important; /* Green matching Page 26 active tab */
+  color: #ffffff !important;
+}
+
+.dp-wizard-tab-btn:not(.active) {
+  background: #f8f9fa !important;
+  color: #6c757d !important;
+}
+
+.dp-wizard-tab-btn:not(.active):hover {
+  background: #e9ecef !important;
+  color: #495057 !important;
+}
+
+/* Scoped form inputs spacing to prevent tight layout */
+.form-control, .form-select {
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 0.55rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  color: #334155 !important;
+  background-color: #ffffff !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+.form-label {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.45rem !important;
+}
+
+.row.g-3 {
+  --bs-gutter-y: 1.35rem !important; /* Spacious row spacing */
+  --bs-gutter-x: 1.35rem !important; /* Spacious column spacing */
+}

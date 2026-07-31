@@ -1,0 +1,11 @@
+{
+  "watch": ["*"],
+  "ext": "js,json",
+  "ignore": [
+    "whatsapp/session/*",
+    "whatsapp/session/**",
+    "whatsapp_logs.txt",
+    "uploads/*",
+    "uploads/**"
+  ]
+}
