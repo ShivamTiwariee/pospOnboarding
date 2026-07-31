@@ -1,0 +1,12 @@
+# dependencies
+/node_modules
+
+# local env files
+.env
+
+# uploads and certificates
+/uploads/
+
+# log files
+*.log
+whatsapp_logs.txt
