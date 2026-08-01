@@ -41,29 +41,11 @@ const POSPProfile = sequelize.define('POSPProfile', {
   // Step 4: Identity
   panNumber: {
     type: DataTypes.STRING,
-    allowNull: true,
-    get() {
-      const raw = this.getDataValue('panNumber');
-      const { decrypt } = require('../helpers/encryptionHelper');
-      return decrypt(raw);
-    },
-    set(val) {
-      const { encrypt } = require('../helpers/encryptionHelper');
-      this.setDataValue('panNumber', encrypt(val));
-    }
+    allowNull: true
   },
   aadhaarNumber: {
     type: DataTypes.STRING,
-    allowNull: true,
-    get() {
-      const raw = this.getDataValue('aadhaarNumber');
-      const { decrypt } = require('../helpers/encryptionHelper');
-      return decrypt(raw);
-    },
-    set(val) {
-      const { encrypt } = require('../helpers/encryptionHelper');
-      this.setDataValue('aadhaarNumber', encrypt(val));
-    }
+    allowNull: true
   },
 
   // Step 5: Bank Details

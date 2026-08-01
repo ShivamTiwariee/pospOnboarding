@@ -463,8 +463,7 @@ const bulkWhitelisting = async (req, res, next) => {
       const mobile = record.mobile;
       if (!mobile) continue;
       
-      const encryptedMobile = encrypt(mobile);
-      const existingUser = await User.findOne({ where: { mobile: encryptedMobile } });
+      const existingUser = await User.findOne({ where: { mobile } });
       if (existingUser) {
         duplicates.push(mobile);
       }

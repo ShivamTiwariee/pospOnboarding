@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FaUpload, FaDownload, FaFileCsv } from 'react-icons/fa';
-import API from '../../services/api';
+import { bulkUploadQuestionsApi } from '../../services/api';
 
 export const BulkUploadZone = ({ onUploadSuccess }) => {
   const [file, setFile] = useState(null);
@@ -45,9 +45,7 @@ export const BulkUploadZone = ({ onUploadSuccess }) => {
     formData.append('file', file);
 
     try {
-      const res = await API.post('/admin/questions/bulk-upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      const res = await bulkUploadQuestionsApi(formData);
       setMsg(res.data.message || 'CSV uploaded successfully!');
       setFile(null);
       if (onUploadSuccess) onUploadSuccess();

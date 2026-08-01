@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import API from '../../services/api';
+import { getTrainingModulesApi, getTrainingProgressApi, updateTrainingProgressApi } from '../../services/api';
 import { FaPlay, FaGraduationCap, FaAward, FaBookOpen } from 'react-icons/fa';
 
 export const TrainingCenter = () => {
@@ -24,11 +24,11 @@ export const TrainingCenter = () => {
   }, [activeModule]);
 
   const loadData = () => {
-    API.get('/training/modules').then(res => {
+    getTrainingModulesApi().then(res => {
       setModules(res.data);
     }).catch(err => console.error(err));
 
-    API.get('/training/progress').then(res => {
+    getTrainingProgressApi().then(res => {
       setProgress(res.data);
     }).catch(err => console.error(err));
   };
@@ -43,7 +43,7 @@ export const TrainingCenter = () => {
   };
 
   const handleCompleteModule = (moduleId) => {
-    API.post('/training/progress', { moduleId, progressPercent: 100, timeSpentSeconds: 15 * 60 })
+    updateTrainingProgressApi({ moduleId, progressPercent: 100, timeSpentSeconds: 15 * 60 })
       .then(() => {
         loadData();
       })

@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { FaPlus, FaSearch, FaBookOpen, FaAward } from 'react-icons/fa';
-import API, { getPassingPercentageApi, savePassingPercentageApi } from '../../services/api';
+import { 
+  getPassingPercentageApi, 
+  savePassingPercentageApi, 
+  getAdminQuestionsApi, 
+  createQuestionApi, 
+  updateQuestionApi, 
+  deleteQuestionApi 
+} from '../../services/api';
 import BulkUploadZone from './BulkUploadZone';
 import QuestionTable from './QuestionTable';
 import QuestionModal from './QuestionModal';
@@ -20,7 +27,7 @@ export const QuestionManagement = () => {
   const fetchQuestions = async () => {
     setLoading(true);
     try {
-      const res = await API.get('/admin/questions');
+      const res = await getAdminQuestionsApi();
       setQuestions(res.data || []);
     } catch (e) {
       console.error('Failed to load questions:', e);
@@ -81,9 +88,9 @@ export const QuestionManagement = () => {
       };
 
       if (data.id) {
-        await API.put(`/admin/questions/${data.id}`, formData, config);
+        await updateQuestionApi(data.id, formData);
       } else {
-        await API.post('/admin/questions', formData, config);
+        await createQuestionApi(formData);
       }
       setShowModal(false);
       fetchQuestions();
@@ -95,7 +102,7 @@ export const QuestionManagement = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this question? This action cannot be undone.')) return;
     try {
-      await API.delete(`/admin/questions/${id}`);
+      await deleteQuestionApi(id);
       fetchQuestions();
     } catch (e) {
       alert(e.response?.data?.message || 'Error occurred while deleting question.');

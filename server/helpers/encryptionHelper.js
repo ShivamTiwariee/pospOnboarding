@@ -43,7 +43,7 @@ const decrypt = (text) => {
     decrypted += decipher.final('utf8');
     return decrypted;
   } catch (error) {
-    console.error('Decryption failed, falling back to original value:', error);
+    console.warn(`Decryption failed (falling back to original value): ${error.message}`);
     return text;
   }
 };

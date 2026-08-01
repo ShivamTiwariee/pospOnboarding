@@ -16,30 +16,12 @@ const User = sequelize.define('User', {
   email: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
-    get() {
-      const raw = this.getDataValue('email');
-      const { decrypt } = require('../helpers/encryptionHelper');
-      return decrypt(raw);
-    },
-    set(val) {
-      const { encrypt } = require('../helpers/encryptionHelper');
-      this.setDataValue('email', encrypt(val));
-    }
+    unique: true
   },
   mobile: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
-    get() {
-      const raw = this.getDataValue('mobile');
-      const { decrypt } = require('../helpers/encryptionHelper');
-      return decrypt(raw);
-    },
-    set(val) {
-      const { encrypt } = require('../helpers/encryptionHelper');
-      this.setDataValue('mobile', encrypt(val));
-    }
+    unique: true
   },
   passwordHash: {
     type: DataTypes.STRING,

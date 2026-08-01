@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import API from '../../services/api';
+import { getAdminUsersApi, downloadUserDocsZipApi } from '../../services/api';
 import { FaUserShield, FaDownload, FaUser } from 'react-icons/fa';
 
 export const AdminUsers = () => {
@@ -7,7 +7,7 @@ export const AdminUsers = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    API.get('/admin/users')
+    getAdminUsersApi()
       .then(res => {
         setUsers(res.data);
         setLoading(false);
@@ -19,7 +19,7 @@ export const AdminUsers = () => {
   }, []);
 
   const handleDownloadZip = (uId) => {
-    API.get(`/admin/download-zip/${uId}`, { responseType: 'blob' })
+    downloadUserDocsZipApi(uId)
       .then(res => {
         const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
         const link = document.createElement('a');

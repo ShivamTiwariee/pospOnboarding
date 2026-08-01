@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FaSave, FaTimes } from 'react-icons/fa';
+import { BASE_URL } from '../../services/api';
 
 export const QuestionModal = ({ show, question, onClose, onSave }) => {
   const [questionText, setQuestionText] = useState('');
@@ -81,7 +82,7 @@ export const QuestionModal = ({ show, question, onClose, onSave }) => {
                 />
                 {question?.videoUrl && (
                   <div className="form-text text-success small mt-1">
-                    Current Video: <a href={question.videoUrl.startsWith('http') ? question.videoUrl : `http://localhost:5000${question.videoUrl}`} target="_blank" rel="noreferrer">Open Video Link</a>
+                    Current Video: <a href={question.videoUrl.startsWith('http') ? question.videoUrl : `${BASE_URL}${question.videoUrl}`} target="_blank" rel="noreferrer">Open Video Link</a>
                   </div>
                 )}
               </div>

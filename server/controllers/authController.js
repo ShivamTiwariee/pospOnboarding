@@ -13,7 +13,7 @@ const signup = async (req, res, next) => {
     const { encrypt } = require('../helpers/encryptionHelper');
     // Check if account already exists in users table
     const existingUser = await User.findOne({
-      where: { [sequelize.Sequelize.Op.or]: [{ email: encrypt(email) }, { mobile: encrypt(mobile) }] }
+      where: { [sequelize.Sequelize.Op.or]: [{ email }, { mobile }] }
     });
     if (existingUser) {
       return res.status(400).json({ message: 'Account with this email/mobile already exists.' });
@@ -82,7 +82,7 @@ const verifyOtp = async (req, res, next) => {
     const { encrypt } = require('../helpers/encryptionHelper');
     // Check one final time if email/mobile exists (concurrency safety)
     const existingUser = await User.findOne({
-      where: { [sequelize.Sequelize.Op.or]: [{ email: encrypt(email) }, { mobile: encrypt(mobile) }] }
+      where: { [sequelize.Sequelize.Op.or]: [{ email }, { mobile }] }
     });
     if (existingUser) {
       await transaction.rollback();
@@ -126,24 +126,18 @@ const login = async (req, res, next) => {
   try {
     const { username, password } = req.body;
     
-    const { encrypt } = require('../helpers/encryptionHelper');
-    const encryptedUsername = encrypt(username);
-    
-    let legacyMigrate = false;
     let user = await User.findOne({
-      where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedUsername }, { mobile: encryptedUsername }] },
+      where: { [sequelize.Sequelize.Op.or]: [{ email: username }, { mobile: username }] },
       include: [{ model: Role, as: 'role' }]
     });
 
     if (!user) {
-      // Fallback lookup: check for plain text legacy accounts
+      // Fallback lookup: check for encrypted values
+      const encryptedUsername = encrypt(username);
       user = await User.findOne({
-        where: { [sequelize.Sequelize.Op.or]: [{ email: username }, { mobile: username }] },
+        where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedUsername }, { mobile: encryptedUsername }] },
         include: [{ model: Role, as: 'role' }]
       });
-      if (user) {
-        legacyMigrate = true;
-      }
     }
 
     if (!user) {
@@ -240,7 +234,12 @@ const validateDpMobile = async (req, res, next) => {
     if (!dpRole) return res.status(500).json({ message: 'DP Role configuration missing' });
 
     const { encrypt } = require('../helpers/encryptionHelper');
-    const user = await User.findOne({ where: { mobile: encrypt(mobile), roleId: dpRole.id } });
+    const user = await User.findOne({ 
+      where: { 
+        [sequelize.Sequelize.Op.or]: [{ mobile }, { mobile: encrypt(mobile) }], 
+        roleId: dpRole.id 
+      } 
+    });
     if (!user) {
       return res.status(404).json({ message: 'No such mobile number exists' });
     }
@@ -272,8 +271,11 @@ const setupDpPassword = async (req, res, next) => {
       return res.status(400).json({ message: 'OTP is invalid or expired' });
     }
 
-    const { encrypt } = require('../helpers/encryptionHelper');
-    const user = await User.findOne({ where: { mobile: encrypt(otpRecord.identifier) } });
+    const user = await User.findOne({ 
+      where: { 
+        [sequelize.Sequelize.Op.or]: [{ mobile: otpRecord.identifier }, { mobile: encrypt(otpRecord.identifier) }] 
+      } 
+    });
     if (!user) return res.status(404).json({ message: 'DP User not found.' });
 
     user.passwordHash = await hashPassword(password);
@@ -292,12 +294,18 @@ const setupDpPassword = async (req, res, next) => {
 const forgotPassword = async (req, res, next) => {
   try {
     const { username } = req.body; // email or mobile
-    const { encrypt } = require('../helpers/encryptionHelper');
-    const encryptedUsername = encrypt(username);
-    const user = await User.findOne({
-      where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedUsername }, { mobile: encryptedUsername }] },
+    let user = await User.findOne({
+      where: { [sequelize.Sequelize.Op.or]: [{ email: username }, { mobile: username }] },
       include: [{ model: Role, as: 'role' }]
     });
+
+    if (!user) {
+      const encryptedUsername = encrypt(username);
+      user = await User.findOne({
+        where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedUsername }, { mobile: encryptedUsername }] },
+        include: [{ model: Role, as: 'role' }]
+      });
+    }
 
     if (!user) {
       return res.status(404).json({ message: 'User with this email/mobile does not exist.' });
@@ -373,11 +381,17 @@ const resetPassword = async (req, res, next) => {
       return res.status(400).json({ message: 'OTP is invalid or expired' });
     }
 
-    const { encrypt } = require('../helpers/encryptionHelper');
-    const encryptedIdentifier = encrypt(otpRecord.identifier);
-    const user = await User.findOne({
-      where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedIdentifier }, { mobile: encryptedIdentifier }] }
+    let user = await User.findOne({
+      where: { [sequelize.Sequelize.Op.or]: [{ email: otpRecord.identifier }, { mobile: otpRecord.identifier }] }
     });
+
+    if (!user) {
+      const { encrypt } = require('../helpers/encryptionHelper');
+      const encryptedIdentifier = encrypt(otpRecord.identifier);
+      user = await User.findOne({
+        where: { [sequelize.Sequelize.Op.or]: [{ email: encryptedIdentifier }, { mobile: encryptedIdentifier }] }
+      });
+    }
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     user.passwordHash = await hashPassword(password);

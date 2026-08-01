@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import API from '../../services/api';
+import { getExamQuestionsApi, submitExamApi, getAssessmentHistoryApi } from '../../services/api';
 import { FaClock, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 
 export const ExamCenter = () => {
@@ -16,7 +16,7 @@ export const ExamCenter = () => {
   const [viewMode, setViewMode] = useState('both'); // 'text', 'video', 'both'
 
   useEffect(() => {
-    API.get('/assessment/history')
+    getAssessmentHistoryApi()
       .then(res => {
         const hasPassed = res.data && res.data.some(attempt => attempt.passed);
         if (hasPassed) {
@@ -41,7 +41,7 @@ export const ExamCenter = () => {
   }, [examStarted, timeLeft, result]);
 
   const handleStartExam = () => {
-    API.get('/assessment/exam')
+    getExamQuestionsApi()
       .then(res => {
         setQuestions(res.data);
         setExamStarted(true);
@@ -72,7 +72,7 @@ export const ExamCenter = () => {
       selectedOption: answers[qid]
     }));
     
-    API.post('/assessment/submit', { answers: formattedAnswers })
+    submitExamApi({ answers: formattedAnswers })
       .then(res => setResult(res.data.attempt))
       .catch(err => console.error(err));
   };

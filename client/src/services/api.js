@@ -72,8 +72,11 @@ const decryptPayload = async (data) => {
 // Check if encryption is enabled
 const isEncryptionEnabled = process.env.REACT_APP_ENCRYPTION_ENABLED !== 'false';
 
+export const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+export const BASE_URL = API_URL.replace(/\/api$/, '').replace(/\/$/, '');
+
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -142,6 +145,32 @@ export const getAdminStatsApi = () => API.get('/admin/stats');
 export const getPassingPercentageApi = () => API.get('/admin/questions/passing-percentage');
 export const savePassingPercentageApi = (payload) => API.post('/admin/questions/passing-percentage', payload);
 export const bulkWhitelistingApi = (formData) => API.post('/admin/bulk-whitelisting', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+
+// POSP/DP Profile & Onboarding endpoints
+export const getPospProfileApi = () => API.get('/posp/profile');
+export const updatePospProfileApi = (payload) => API.put('/posp/profile', payload);
+export const uploadPospDocApi = (formData) => API.post('/posp/upload-document', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+
+// Training Center endpoints
+export const getTrainingModulesApi = () => API.get('/training/modules');
+export const getTrainingProgressApi = () => API.get('/training/progress');
+export const updateTrainingProgressApi = (payload) => API.post('/training/progress', payload);
+
+// Assessment & Exam Center endpoints
+export const getExamQuestionsApi = () => API.get('/assessment/exam');
+export const submitExamApi = (payload) => API.post('/assessment/submit', payload);
+export const getAssessmentHistoryApi = () => API.get('/assessment/history');
+
+// Admin Users endpoints
+export const getAdminUsersApi = () => API.get('/admin/users');
+export const downloadUserDocsZipApi = (userId) => API.get(`/admin/download-zip/${userId}`, { responseType: 'blob' });
+
+// Admin Question Management endpoints
+export const getAdminQuestionsApi = () => API.get('/admin/questions');
+export const createQuestionApi = (payload) => API.post('/admin/questions', payload);
+export const updateQuestionApi = (id, payload) => API.put(`/admin/questions/${id}`, payload);
+export const deleteQuestionApi = (id) => API.delete(`/admin/questions/${id}`);
+export const bulkUploadQuestionsApi = (formData) => API.post('/admin/questions/bulk-upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
 
 export { encryptPayload, decryptPayload };
 export default API;

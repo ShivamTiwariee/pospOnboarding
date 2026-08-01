@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
-import API from '../../services/api';
+import { getPospProfileApi, updatePospProfileApi, uploadPospDocApi } from '../../services/api';
 import { Step1Details, Step2Address, Step3Education, Step4Identity, Step5Bank, Step6Declaration } from '../../components/posp';
 
 export const POSPRegistrationWizard = () => {
@@ -15,7 +15,7 @@ export const POSPRegistrationWizard = () => {
   const isDp = user?.roleName === 'DP User';
 
   useEffect(() => {
-    API.get('/posp/profile').then(res => {
+    getPospProfileApi().then(res => {
       if (res.data.profile) {
         Object.keys(res.data.profile).forEach(key => setValue(key, res.data.profile[key]));
       }
@@ -28,7 +28,7 @@ export const POSPRegistrationWizard = () => {
     formData.append('document', file);
     formData.append('documentType', type);
     
-    API.post('/posp/upload-document', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+    uploadPospDocApi(formData)
       .then(res => {
         setDocuments(prev => [...prev.filter(d => d.documentType !== type), res.data.document]);
         setMsg({ text: `${type} document uploaded!`, type: 'success' });
@@ -38,7 +38,7 @@ export const POSPRegistrationWizard = () => {
 
   const onSaveDraft = () => {
     const data = watch();
-    API.put('/posp/profile', { profileData: data, isFinalSubmit: false })
+    updatePospProfileApi({ profileData: data, isFinalSubmit: false })
       .then(() => {
         if (window.Swal) {
           window.Swal.fire({
@@ -68,7 +68,7 @@ export const POSPRegistrationWizard = () => {
   };
 
   const onSubmitForm = (data) => {
-    API.put('/posp/profile', { profileData: data, isFinalSubmit: true })
+    updatePospProfileApi({ profileData: data, isFinalSubmit: true })
       .then(() => {
         if (window.Swal) {
           window.Swal.fire({

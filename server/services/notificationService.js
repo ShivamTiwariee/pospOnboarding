@@ -8,8 +8,8 @@ const sendExamCompletionNotifications = async (user, attempt) => {
   const email = user.email || '';
 
   // 1. WhatsApp Alert (Pass/Fail)
-  let backendUrl = process.env.PORTAL_BACKEND_URL || 'http://localhost:5000';
-  let frontendUrl = process.env.PORTAL_FRONTEND_URL || 'http://localhost:3000';
+  let backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+  let frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000' || 'http://localhost:3001';
 
   if (backendUrl.includes('localhost') || backendUrl.includes('127.0.0.1')) {
     const os = require('os');

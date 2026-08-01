@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import API from '../../services/api';
+import API, { API_URL } from '../../services/api';
 import { FaUserShield, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import PospDetailsView from './PospDetailsView';
 import MispDetailsView from './MispDetailsView';
@@ -59,7 +59,7 @@ export const DPVerificationDetail = () => {
     
     const filename = doc.fileUrl.split(/[/\\]/).pop();
     const token = localStorage.getItem('accessToken');
-    const downloadUrl = `http://localhost:5000/api/training/document/download/${filename}?token=${token}`;
+    const downloadUrl = `${API_URL}/training/document/download/${filename}?token=${token}`;
 
     return (
       <a 

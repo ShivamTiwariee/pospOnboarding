@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import API from '../../services/api';
+import API, { BASE_URL } from '../../services/api';
 import '../admin/Admin.css';
 
 export const AdminChangeRequests = () => {
@@ -70,7 +70,7 @@ export const AdminChangeRequests = () => {
                     <td className="text-start">{r.reason}</td>
                     <td>
                       {r.documentUrl ? (
-                        <a href={`http://localhost:5000/${r.documentUrl.replace(/\\/g, '/')}`} target="_blank" rel="noreferrer" className="btn btn-sm btn-outline-primary py-0 px-2 font-heading small">View file</a>
+                        <a href={`${BASE_URL}/${r.documentUrl.replace(/\\/g, '/')}`} target="_blank" rel="noreferrer" className="btn btn-sm btn-outline-primary py-0 px-2 font-heading small">View file</a>
                       ) : (
                         <span className="text-muted">None</span>
                       )}
