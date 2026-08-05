@@ -69,28 +69,53 @@ const updateProfile = async (req, res, next) => {
 
     // Auto-create DP account placeholder immediately on any save/draft for seamless testing!
     if (dpDetailsObj.dpMobile && dpDetailsObj.dpEmail) {
-      try {
-        const dpRole = await Role.findOne({ where: { name: 'DP User' } });
-        if (dpRole) {
-          const existingDp = await User.findOne({ where: { mobile: dpDetailsObj.dpMobile } });
-          if (!existingDp) {
-            const newDpUser = await User.create({
-              email: dpDetailsObj.dpEmail,
-              mobile: dpDetailsObj.dpMobile,
-              passwordHash: 'DP_PENDING_ACTIVATION',
-              roleId: dpRole.id,
-              status: 'active'
-            }, { transaction });
-
-            await POSPProfile.create({
-              userId: newDpUser.id,
-              fullName: dpDetailsObj.dpName,
-              status: 'draft'
-            }, { transaction });
+      const dpRole = await Role.findOne({ where: { name: 'DP User' } });
+      if (dpRole) {
+        const conflictingUser = await User.findOne({
+          where: {
+            [sequelize.Sequelize.Op.or]: [
+              { mobile: dpDetailsObj.dpMobile },
+              { email: dpDetailsObj.dpEmail }
+            ]
           }
+        });
+
+        if (conflictingUser) {
+          // Check if this conflicting user is already the DP user for this MISP profile
+          let isOwnDp = false;
+          if (originalData && originalData.dpDetails) {
+            try {
+              const oldDp = JSON.parse(originalData.dpDetails);
+              if (oldDp.dpMobile === conflictingUser.mobile || oldDp.dpEmail === conflictingUser.email) {
+                isOwnDp = true;
+              }
+            } catch (e) {
+              // ignore
+            }
+          }
+
+          if (!isOwnDp) {
+            await transaction.rollback();
+            return res.status(400).json({
+              message: `Validation Error: The Designated Person mobile number or email is already registered under another account. Please enter unique details.`
+            });
+          }
+        } else {
+          // Create the DP user placeholder
+          const newDpUser = await User.create({
+            email: dpDetailsObj.dpEmail,
+            mobile: dpDetailsObj.dpMobile,
+            passwordHash: 'DP_PENDING_ACTIVATION',
+            roleId: dpRole.id,
+            status: 'active'
+          }, { transaction });
+
+          await POSPProfile.create({
+            userId: newDpUser.id,
+            fullName: dpDetailsObj.dpName,
+            status: 'draft'
+          }, { transaction });
         }
-      } catch (e) {
-        console.error('Error auto-creating DP placeholder on save:', e);
       }
     }
 

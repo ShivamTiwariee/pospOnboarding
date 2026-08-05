@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaEdit, FaTrashAlt } from 'react-icons/fa';
-import API from '../../services/api';
+import { BASE_URL } from '../../services/api';
 
 export const QuestionTable = ({ questions, onEdit, onDelete, onWatchVideo }) => {
   if (!questions || !questions.length) {
@@ -37,10 +37,9 @@ export const QuestionTable = ({ questions, onEdit, onDelete, onWatchVideo }) => 
                     {q.questionText}
                   </div>
                   {q.videoUrl && (() => {
-                    const getBackendUrl = () => API.defaults.baseURL.replace('/api', '');
                     const videoUrl = q.videoUrl.startsWith('http')
                       ? q.videoUrl
-                      : `${getBackendUrl()}${q.videoUrl}`;
+                      : `${BASE_URL}${q.videoUrl}`;
                     return (
                       <button 
                         type="button"

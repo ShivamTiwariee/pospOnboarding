@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import API, { BASE_URL } from '../../services/api';
+import { BASE_URL, getPendingChangeRequestsApi, verifyChangeRequestApi } from '../../services/api';
 import '../admin/Admin.css';
 
 export const AdminChangeRequests = () => {
@@ -9,7 +9,7 @@ export const AdminChangeRequests = () => {
   const [msg, setMsg] = useState('');
 
   const loadData = () => {
-    API.get('/change-requests/pending').then(res => {
+    getPendingChangeRequestsApi().then(res => {
       setRequests(res.data);
       setLoading(false);
     }).catch(err => {
@@ -23,7 +23,7 @@ export const AdminChangeRequests = () => {
   }, []);
 
   const handleAction = (id, action) => {
-    API.post('/change-requests/verify', {
+    verifyChangeRequestApi({
       id,
       action,
       comments: comments[id] || ''

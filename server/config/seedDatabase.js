@@ -50,6 +50,7 @@ const seedDatabase = async () => {
       console.log('Seeded 30 Questions successfully.');
     }
 
+    const { Op } = require('sequelize');
     const { encrypt } = require('../helpers/encryptionHelper');
 
     // Clean up older default seeded accounts to prevent unique constraint conflicts on email/mobile
@@ -61,14 +62,18 @@ const seedDatabase = async () => {
     const mobilesToClean = ['9999999999', '8888888888', '7777777777', '6666666666', '9545734990'];
 
     for (const email of emailsToClean) {
-      const user = await User.findOne({ where: { email: encrypt(email) } });
+      const user = await User.findOne({ 
+        where: { [Op.or]: [{ email }, { email: encrypt(email) }] } 
+      });
       if (user) {
         await user.destroy({ force: true });
         console.log(`Cleaned up conflicting seed email: ${email}`);
       }
     }
     for (const mobile of mobilesToClean) {
-      const user = await User.findOne({ where: { mobile: encrypt(mobile) } });
+      const user = await User.findOne({ 
+        where: { [Op.or]: [{ mobile }, { mobile: encrypt(mobile) }] } 
+      });
       if (user) {
         await user.destroy({ force: true });
         console.log(`Cleaned up conflicting seed mobile: ${mobile}`);
@@ -76,7 +81,9 @@ const seedDatabase = async () => {
     }
 
     // 4. Seed Default Admin User
-    const adminUser = await User.findOne({ where: { email: encrypt('admin@gmail.com') } });
+    const adminUser = await User.findOne({ 
+      where: { [Op.or]: [{ email: 'admin@gmail.com' }, { email: encrypt('admin@gmail.com') }] } 
+    });
     if (!adminUser) {
       const adminRole = await Role.findOne({ where: { name: 'Admin' } });
       await User.create({
@@ -87,7 +94,9 @@ const seedDatabase = async () => {
     }
 
     // 5. Seed Default DP User
-    const dpUser = await User.findOne({ where: { email: encrypt('dp@gmail.com') } });
+    const dpUser = await User.findOne({ 
+      where: { [Op.or]: [{ email: 'dp@gmail.com' }, { email: encrypt('dp@gmail.com') }] } 
+    });
     if (!dpUser) {
       const dpRole = await Role.findOne({ where: { name: 'DP User' } });
       await User.create({
@@ -98,7 +107,9 @@ const seedDatabase = async () => {
     }
 
     // 6. Seed Default MISP User
-    const mispUser = await User.findOne({ where: { email: encrypt('misp@insuranceportal.com') } });
+    const mispUser = await User.findOne({ 
+      where: { [Op.or]: [{ email: 'misp@insuranceportal.com' }, { email: encrypt('misp@insuranceportal.com') }] } 
+    });
     if (!mispUser) {
       const mispRole = await Role.findOne({ where: { name: 'MISP User' } });
       const newUser = await User.create({
@@ -114,7 +125,9 @@ const seedDatabase = async () => {
     }
 
     // 7. Seed Default POSP User
-    const pospUser = await User.findOne({ where: { email: encrypt('candidate@gmail.com') } });
+    const pospUser = await User.findOne({ 
+      where: { [Op.or]: [{ email: 'candidate@gmail.com' }, { email: encrypt('candidate@gmail.com') }] } 
+    });
     if (!pospUser) {
       const pospRole = await Role.findOne({ where: { name: 'POSP User' } });
       const newUser = await User.create({
@@ -130,7 +143,9 @@ const seedDatabase = async () => {
     }
 
     // 8. Seed Custom User shivam@gmail.com
-    const shivamUser = await User.findOne({ where: { email: encrypt('shivam@gmail.com') } });
+    const shivamUser = await User.findOne({ 
+      where: { [Op.or]: [{ email: 'shivam@gmail.com' }, { email: encrypt('shivam@gmail.com') }] } 
+    });
     if (!shivamUser) {
       const mispRole = await Role.findOne({ where: { name: 'MISP User' } });
       const newUser = await User.create({

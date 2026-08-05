@@ -34,7 +34,22 @@ const videoStorage = multer.diskStorage({
     cb(null, 'video-' + uniqueSuffix + path.extname(file.originalname));
   }
 });
-const uploadVideo = multer({ storage: videoStorage });
+const uploadVideo = multer({ 
+  storage: videoStorage,
+  limits: {
+    fileSize: 100 * 1024 * 1024 // 100 MB max limit
+  },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const allowed = ['.mp4', '.avi', '.mov', '.mkv', '.webm', '.3gp', '.ogg'];
+    const isVideoMime = file.mimetype && file.mimetype.startsWith('video/');
+    if (allowed.includes(ext) || isVideoMime) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only standard video files (MP4, WEBM, AVI, MOV, MKV) are allowed!'), false);
+    }
+  }
+});
 
 router.use(authenticate);
 router.use(requireRole(['Admin', 'Super Admin']));

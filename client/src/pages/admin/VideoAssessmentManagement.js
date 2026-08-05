@@ -150,9 +150,9 @@ export const VideoAssessmentManagement = () => {
                 </div>
                 <div className="mb-3">
                   <label className="form-label small fw-bold text-secondary text-uppercase">
-                    Upload Video File (MP4) {editMode ? '(Leave empty to keep current)' : '*'}
+                    Upload Video File {editMode ? '(Leave empty to keep current)' : '*'}
                   </label>
-                  <input type="file" className="form-control form-control-sm" accept="video/mp4" onChange={e => setVideoFile(e.target.files[0])} required={!editMode} />
+                  <input type="file" className="form-control form-control-sm" accept="video/*" onChange={e => setVideoFile(e.target.files[0])} required={!editMode} />
                 </div>
                 <div className="d-flex gap-2">
                   <button type="submit" className="btn btn-primary btn-sm flex-grow-1 fw-bold" disabled={loading}>

@@ -8,10 +8,16 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  if (err instanceof Error && err.message.includes('MulterError')) {
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({
+      message: 'File Upload Error: The uploaded file exceeds the maximum allowed size limit (100 MB for videos, 5 MB for documents).'
+    });
+  }
+
+  if (err instanceof Error && (err.message.includes('MulterError') || err.name === 'MulterError' || err.code?.startsWith('LIMIT_'))) {
     return res.status(400).json({
       message: 'File Upload Error',
-      error: err.message
+      error: err.message || err.code
     });
   }
 

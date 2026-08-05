@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import API, { BASE_URL } from '../../services/api';
+import { BASE_URL, getMispProfileApi, getMyChangeRequestsApi, createChangeRequestApi } from '../../services/api';
 import '../admin/Admin.css';
 
 export const ChangeRequests = () => {
@@ -11,11 +11,11 @@ export const ChangeRequests = () => {
   const [loading, setLoading] = useState(true);
 
   const loadData = () => {
-    API.get('/misp/profile').then(res => {
+    getMispProfileApi().then(res => {
       setProfile(res.data.profile);
     }).catch(err => console.error(err));
 
-    API.get('/change-requests/my').then(res => {
+    getMyChangeRequestsApi().then(res => {
       setRequests(res.data);
       setLoading(false);
     }).catch(err => {
@@ -47,9 +47,8 @@ export const ChangeRequests = () => {
       formData.append('document', file);
     }
 
-    API.post('/change-requests', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
-    }).then(() => {
+    createChangeRequestApi(formData)
+      .then(res => {
       setMsg('Change request submitted successfully for verification!');
       setForm({ fieldName: 'bankName', newValue: '', reason: '' });
       setFile(null);

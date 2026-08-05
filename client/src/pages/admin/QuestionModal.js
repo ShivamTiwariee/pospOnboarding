@@ -73,11 +73,11 @@ export const QuestionModal = ({ show, question, onClose, onSave }) => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label small fw-bold text-secondary text-uppercase">Question Video (MP4) - Optional</label>
+                <label className="form-label small fw-bold text-secondary text-uppercase">Question Video - Optional</label>
                 <input 
                   type="file" 
                   className="form-control" 
-                  accept="video/mp4" 
+                  accept="video/*" 
                   onChange={e => setVideoFile(e.target.files[0])} 
                 />
                 {question?.videoUrl && (

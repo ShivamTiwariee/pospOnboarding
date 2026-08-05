@@ -87,8 +87,8 @@ export const VideoManagement = () => {
                 <input type="text" className="form-control form-control-sm" placeholder="e.g. Chapter 1: Motor Insurance" value={name} onChange={e => setName(e.target.value)} />
               </div>
               <div className="mb-3 small">
-                <label className="form-label fw-semibold">Video File (MP4)</label>
-                <input type="file" className="form-control form-control-sm" accept="video/mp4" onChange={e => setVideoFile(e.target.files[0])} />
+                <label className="form-label fw-semibold">Video File</label>
+                <input type="file" className="form-control form-control-sm" accept="video/*" onChange={e => setVideoFile(e.target.files[0])} />
               </div>
               <button type="submit" className="btn btn-primary btn-sm w-100 fw-bold d-flex align-items-center justify-content-center gap-2" disabled={loading}>
                 {loading ? 'Uploading...' : 'Upload Video'}

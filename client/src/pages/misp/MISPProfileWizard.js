@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import API from '../../services/api';
+import { getMispProfileApi, updateMispProfileApi, uploadMispDocApi } from '../../services/api';
 import MispDetailsTab from '../../components/misp/MispDetailsTab';
 import MispDpDetailsTab from '../../components/misp/MispDpDetailsTab';
 import MispDocumentsTab from '../../components/misp/MispDocumentsTab';
@@ -34,7 +34,7 @@ export const MISPProfileWizard = () => {
   }, [pincode, setValue]);
 
   useEffect(() => {
-    API.get('/misp/profile').then(res => {
+    getMispProfileApi().then(res => {
       if (res.data.profile) {
         Object.keys(res.data.profile).forEach(key => setValue(key, res.data.profile[key]));
       }
@@ -47,7 +47,7 @@ export const MISPProfileWizard = () => {
     formData.append('document', file);
     formData.append('documentType', type);
     
-    API.post('/misp/upload-document', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+    uploadMispDocApi(formData)
       .then(res => {
         setDocuments(prev => [...prev.filter(d => d.documentType !== type), res.data.document]);
         setMsg(`${type} uploaded successfully!`);
@@ -57,7 +57,7 @@ export const MISPProfileWizard = () => {
 
   const onSubmit = (data, isFinal) => {
     setMsg('');
-    API.put('/misp/profile', { profileData: data, isFinalSubmit: isFinal })
+    updateMispProfileApi({ profileData: data, isFinalSubmit: isFinal })
       .then(() => {
         if (isFinal) {
           if (window.Swal) {

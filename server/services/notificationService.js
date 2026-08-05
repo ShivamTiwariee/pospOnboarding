@@ -55,7 +55,13 @@ const sendExamCompletionNotifications = async (user, attempt) => {
       `---------------------------------------\n` +
       `Keep learning and try again! 🙏`;
 
-  await sendWhatsAppMessage(mobile, waMsg);
+  if (process.env.WHATSAPP_ENABLED === 'true') {
+    try {
+      await sendWhatsAppMessage(mobile, waMsg);
+    } catch (eWA) {
+      console.error('Error sending WhatsApp message:', eWA);
+    }
+  }
 
   // 2. Email Alert (Pass Only)
   if (passed && email) {

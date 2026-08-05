@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getExamQuestionsApi, submitExamApi, getAssessmentHistoryApi } from '../../services/api';
+import { getExamQuestionsApi, submitExamApi, getAssessmentHistoryApi, BASE_URL } from '../../services/api';
 import { FaClock, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 
 export const DPExamCenter = () => {
@@ -141,10 +141,9 @@ export const DPExamCenter = () => {
               )}
 
               {questions[currentIndex].videoUrl && (viewMode === 'video' || viewMode === 'both') && (() => {
-                const getBackendUrl = () => API.defaults.baseURL.replace('/api', '');
                 const videoUrl = questions[currentIndex].videoUrl.startsWith('http')
                   ? questions[currentIndex].videoUrl
-                  : `${getBackendUrl()}${questions[currentIndex].videoUrl}`;
+                  : `${BASE_URL}${questions[currentIndex].videoUrl}`;
                 
                 return (
                   <div className="ratio ratio-16x9 mb-3 bg-dark rounded overflow-hidden shadow-sm" style={{ maxWidth: '520px' }}>

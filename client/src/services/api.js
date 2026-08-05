@@ -146,6 +146,17 @@ export const getPassingPercentageApi = () => API.get('/admin/questions/passing-p
 export const savePassingPercentageApi = (payload) => API.post('/admin/questions/passing-percentage', payload);
 export const bulkWhitelistingApi = (formData) => API.post('/admin/bulk-whitelisting', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
 
+// MISP Profile & Onboarding endpoints
+export const getMispProfileApi = () => API.get('/misp/profile');
+export const updateMispProfileApi = (payload) => API.put('/misp/profile', payload);
+export const uploadMispDocApi = (formData) => API.post('/misp/upload-document', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+
+// Change Requests endpoints
+export const getMyChangeRequestsApi = () => API.get('/change-requests/my');
+export const createChangeRequestApi = (formData) => API.post('/change-requests', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+export const getPendingChangeRequestsApi = () => API.get('/change-requests/pending');
+export const verifyChangeRequestApi = (payload) => API.post('/change-requests/verify', payload);
+
 // POSP/DP Profile & Onboarding endpoints
 export const getPospProfileApi = () => API.get('/posp/profile');
 export const updatePospProfileApi = (payload) => API.put('/posp/profile', payload);
@@ -167,8 +178,8 @@ export const downloadUserDocsZipApi = (userId) => API.get(`/admin/download-zip/$
 
 // Admin Question Management endpoints
 export const getAdminQuestionsApi = () => API.get('/admin/questions');
-export const createQuestionApi = (payload) => API.post('/admin/questions', payload);
-export const updateQuestionApi = (id, payload) => API.put(`/admin/questions/${id}`, payload);
+export const createQuestionApi = (payload) => API.post('/admin/questions', payload, { headers: { 'Content-Type': 'multipart/form-data' } });
+export const updateQuestionApi = (id, payload) => API.put(`/admin/questions/${id}`, payload, { headers: { 'Content-Type': 'multipart/form-data' } });
 export const deleteQuestionApi = (id) => API.delete(`/admin/questions/${id}`);
 export const bulkUploadQuestionsApi = (formData) => API.post('/admin/questions/bulk-upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
 
