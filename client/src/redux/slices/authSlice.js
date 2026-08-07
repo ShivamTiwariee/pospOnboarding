@@ -26,10 +26,11 @@ export const signupUser = createAsyncThunk('auth/signup', async (userData, { rej
 export const verifyOtpCode = createAsyncThunk('auth/verifyOtp', async (payload, { rejectWithValue }) => {
   try {
     const response = await verifyOtpApi(payload);
-    const { accessToken, refreshToken } = response.data;
+    const { accessToken, refreshToken, user } = response.data;
     localStorage.setItem('accessToken', accessToken);
     localStorage.setItem('refreshToken', refreshToken);
-    return { accessToken };
+    localStorage.setItem('user', JSON.stringify(user));
+    return { accessToken, user };
   } catch (err) {
     return rejectWithValue(err.response?.data?.message || 'Verification failed');
   }
@@ -83,6 +84,7 @@ const authSlice = createSlice({
       .addCase(verifyOtpCode.fulfilled, (state, action) => {
         state.loading = false;
         state.token = action.payload.accessToken;
+        state.user = action.payload.user;
         state.isAuthenticated = true;
       })
       .addCase(verifyOtpCode.rejected, (state, action) => { state.loading = false; state.error = action.payload; });
